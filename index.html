@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>California Road Trip MAP APP</title>
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+body { margin:0; font-family:Arial; display:flex; height:100vh; }
+
+#sidebar {
+  width:35%;
+  background:#0f172a;
+  color:white;
+  overflow:auto;
+  padding:15px;
+}
+
+#map {
+  width:65%;
+  height:100vh;
+}
+
+.day {
+  margin-bottom:15px;
+  padding:10px;
+  background:#1f2937;
+  border-radius:10px;
+}
+
+h2 { color:#fbbf24; font-size:16px; }
+h3 { color:#60a5fa; font-size:14px; margin:5px 0; }
+
+.place {
+  cursor:pointer;
+  padding:5px;
+  margin:3px 0;
+  background:#111827;
+  border-radius:6px;
+}
+
+.place:hover {
+  background:#2563eb;
+}
+
+small { color:#9ca3af; }
+</style>
+</head>
+
+<body>
+
+<div id="sidebar">
+
+<h2>🚗 California Road Trip</h2>
+<small>Click place → open map + show on map</small>
+
+<div class="day">
+<h3>Day 1 – Carmel Base</h3>
+<div class="place" onclick="go('Carmel-by-the-Sea',36.5552,-121.9233)">📍 Carmel-by-the-Sea</div>
+<div class="place" onclick="go('Point Lobos',36.5160,-121.9419)">📍 Point Lobos</div>
+<div class="place" onclick="go('17 Mile Drive',36.5849,-121.9487)">📍 17 Mile Drive</div>
+<p>🏨 Sleep: Carmel</p>
+<p>🍽️ Eat: La Bicyclette / Mission Ranch</p>
+</div>
+
+<div class="day">
+<h3>Day 2 – Monterey</h3>
+<div class="place" onclick="go('Cannery Row',36.6157,-121.9018)">📍 Cannery Row</div>
+<div class="place" onclick="go('Lovers Point',36.6236,-121.9152)">📍 Lovers Point</div>
+<p>🍽️ Fish Hopper / Alvarado Brewery</p>
+</div>
+
+<div class="day">
+<h3>Day 3 – Big Sur</h3>
+<div class="place" onclick="go('Bixby Bridge',36.3710,-121.9411)">📍 Bixby Bridge</div>
+<div class="place" onclick="go('Nepenthe',36.2398,-121.7833)">📍 Nepenthe (food view)</div>
+<div class="place" onclick="go('McWay Falls',36.1577,-121.7253)">📍 McWay Falls</div>
+<p>🍽️ Lunch: Nepenthe</p>
+</div>
+
+<div class="day">
+<h3>Day 4 – Fireworks</h3>
+<div class="place" onclick="go('Monterey Wharf',36.6002,-121.8947)">📍 Wharf</div>
+<div class="place" onclick="go('Lovers Point',36.6236,-121.9152)">📍 Fireworks spot</div>
+</div>
+
+<div class="day">
+<h3>Day 5 – Point Reyes</h3>
+<div class="place" onclick="go('Point Reyes Lighthouse',37.9960,-122.9720)">📍 Lighthouse</div>
+<div class="place" onclick="go('Cypress Tunnel',38.0750,-122.8730)">📍 Cypress Tunnel</div>
+<p>🍽️ Hog Island Oyster</p>
+<p>🏨 Sleep: Olema</p>
+</div>
+
+<div class="day">
+<h3>Day 6 – Mendocino</h3>
+<div class="place" onclick="go('Glass Beach',39.4457,-123.8047)">📍 Glass Beach</div>
+<div class="place" onclick="go('Mendocino',39.3070,-123.7994)">📍 Mendocino</div>
+<div class="place" onclick="go('Shrine Tree',40.1310,-123.7810)">📍 Drive Thru Tree</div>
+<p>🍽️ Cafe Beaujolais</p>
+<p>🏨 Sleep: Mendocino</p>
+</div>
+
+<div class="day">
+<h3>Day 7 – Return LA</h3>
+<p>🚗 Drive back (~7–8h)</p>
+<p>🍽️ Stop: San Luis Obispo</p>
+</div>
+
+</div>
+
+<div id="map"></div>
+
+<script>
+// init map
+var map = L.map('map').setView([36.5,-121.9],6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:18
+}).addTo(map);
+
+var marker;
+
+// click function
+function go(name,lat,lng){
+
+  if(marker) map.removeLayer(marker);
+
+  marker = L.marker([lat,lng]).addTo(map)
+  .bindPopup(name)
+  .openPopup();
+
+  map.setView([lat,lng],10);
+
+  // open google maps
+  window.open(
+    "https://www.google.com/maps?q="+lat+","+lng,
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
